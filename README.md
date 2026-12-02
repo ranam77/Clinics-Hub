@@ -4,8 +4,8 @@ An ASP.NET Core Web API for managing clinic bookings, patients, doctors, special
 
 ## Live Demo
 
-- **Website:** http://alextechboxclinic.runasp.net/
-- **Swagger UI:** http://alextechboxclinic.runasp.net/swagger
+- **Website:**[ http://alextechboxclinic.runasp.net/](https://clinics.alextechbox.com/)
+- **Swagger UI:** [http://alextechboxclinic.runasp.net/swagger](https://clinics.alextechbox.com/swagger)
 
 ## Features
 
