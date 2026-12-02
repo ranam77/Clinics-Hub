@@ -41,7 +41,7 @@ An ASP.NET Core Web API for managing clinic bookings, patients, doctors, special
 
 The website is currently under development. You can explore and test the available API endpoints through Swagger:
 
-[Swagger UI](http://alextechboxclinic.runasp.net/swagger)
+[Swagger UI]((https://clinics.alextechbox.com/swagger))
 
 The live API and Swagger documentation reflect the latest deployed version of the project.
 
