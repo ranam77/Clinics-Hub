@@ -7,13 +7,14 @@ import Specialty  from "./pages/Specialty";
 import Signup from "./pages/Signup";
 import Doctors from "./pages/Doctors";
 import DoctorsTimes from "./pages/DoctorsTimes";
-import UsersAppointments from "./pages/UsersAppointments"
+import UsersAppointments from "./pages/UsersAppointments" 
 import "./index.css";
 import Footer from "./components/Footer";
-
+import SearchResultsPage from "./pages/SearchResultsPage";
 function App() {
   return (
-    <BrowserRouter>
+      <BrowserRouter>
+
       <Header />
     <main className="main-content">
       <Routes>
@@ -26,9 +27,10 @@ function App() {
         <Route path="/DoctorsTimes/:Id" element={<DoctorsTimes/>} />
         <Route path="*" element={<Navigate to="/" replace />} />
         <Route path="/UsersAppointments" element={<UsersAppointments/>} />
+        <Route path="/search-results" element={<SearchResultsPage/>} />
       </Routes>
       </main>
-      <Footer />
+            < Footer /> 
     </BrowserRouter>
   );
 }

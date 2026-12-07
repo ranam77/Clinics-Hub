@@ -1,11 +1,16 @@
-
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { logout, getCurrentSession } from "../services/api";
 import type { patientSession } from "../types/Patient";
-
+import "../styles/Header.css";
+import logo from "../assets/logo.jfif";
+import { useLanguage } from "../context/useLanguage";
+import { translations } from "../context/translations";
+import LanguageSwitcher from "./LanguageSwitcher";
 function Header() {
   const navigate = useNavigate();
+  const { language } = useLanguage();
+  const t = translations[language];
   const [patient, setPatient] = useState<patientSession | null>(() => {
     try {
       return getCurrentSession();
@@ -13,7 +18,6 @@ function Header() {
       return null;
     }
   });
-
   useEffect(() => {
     const updateAuth = () => {
       try {
@@ -24,11 +28,8 @@ function Header() {
     };
 
     window.addEventListener("auth-change", updateAuth);
-    return () => {
-      window.removeEventListener("auth-change", updateAuth);
-    };
+    return () => window.removeEventListener("auth-change", updateAuth);
   }, []);
-
 
   const handleLogout = () => {
     logout();
@@ -36,53 +37,62 @@ function Header() {
     navigate("/");
   };
 
+
   return (
     <header className="header">
-      <Link to="/" className="logo">
-        <span className="logo-icon">+</span>
-        <span>Clinics Box</span>
-      </Link>
+      <div className="header-container">
+      <div className="construction-flag"> 🚧 Under Construction </div>
+        <nav className="header-nav">
+          <Link to="/" className="nav-link">
+            {t.home}
+          </Link>
 
-      <nav className="header-buttons">
-        {patient && patient.f_name ? (
-          <>
-            <span className="welcome-user">
-              Welcome, {patient.f_name} {patient.l_name}
-            </span>
-
-            <button
-              type="button"
-              className="login-button"
-              onClick={handleLogout}
-            >
-              Log Out
-            </button>
-            <Link to="/UsersAppointments" className="login-button">
-             Users Appointments
+          <Link to="/" className="nav-link">
+            {t.clinics}
+          </Link>
+          <Link to="/" className="nav-link">
+            {t.Specializations}
+          </Link>
+          {patient && (
+            <Link to="/UsersAppointments" className="nav-link">
+               {t.myAppointments}
             </Link>
-          </>
-        ) : (
-          <>
-            <Link to="/login" className="login-button">
-              Login
-            </Link>
+          )}
+        </nav>
 
-            <Link to="/signup" className="login-button">
-              Sign up
-            </Link>
+        <div className="header-actions">         
 
-             
-          </>
-        )}
+          {patient && patient.f_name ? (
+            <>
+              <span className="welcome-user">
+                {t.hello} ${patient.f_name}
+              </span>
 
-        <button
-          type="button"
-          className="login-button"
-          onClick={() => navigate(-1)}
-        >
-          ← Back
-        </button>
-      </nav>
+              <button
+                type="button"
+                className="nav-link"
+                onClick={handleLogout}
+              >
+                {t.logout}  
+              </button>
+            </>
+          ) : (
+            <>
+              <Link to="/login" className="nav-link">
+              {t.login}
+              </Link>
+
+              <Link to="/signup" className="nav-link">
+               {t.signup}
+              </Link>
+            </>
+          )}
+          <LanguageSwitcher/>  
+        </div>
+        <Link to="/" className="logo">
+          <img src={logo} alt="Clinics Hub" className="logo-image" />
+        </Link>
+      </div>
     </header>
   );
 }
