@@ -26,7 +26,6 @@ export default function ListingPage({
 
 useEffect(() => {
   const controller = new AbortController();
-
   fetch(apiUrl, { signal: controller.signal })
     .then(async (response) => {
       if (response.status === 404) {
@@ -36,9 +35,7 @@ useEffect(() => {
       if (!response.ok) {
         throw new Error(`API Error: ${response.status}`);
       }
-
-      const contentType = response.headers.get("content-type") || "";
-
+      const contentType = response.headers.get("content-type") || ""; 
       if (!contentType.includes("application/json")) {
         throw new Error("INVALID_RESPONSE");
       }

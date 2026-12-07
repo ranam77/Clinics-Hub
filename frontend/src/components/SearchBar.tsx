@@ -89,7 +89,6 @@ function SearchBar({ initialFilters }: SearchBarProps) {
 
         try {
             setLoadingSearch(true);
-
             const data = await GetSearch(
                 {
                     City_Id: selectedCity.id 

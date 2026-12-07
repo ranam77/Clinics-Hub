@@ -67,10 +67,10 @@ public class DoctorsController : Controller
             return StatusCode(500, new { message = "An error occurred while retrieving  Doctor." });
         }
     }
-
-    [HttpGet("all/{cl:int}/{sp:int}")]
+  
+    [HttpGet("")]
     [SwaggerOperation(Summary = "Get Related Doctors For Clinic / Specialize")]
-    public async Task<IActionResult> GetDoctors(int cl , int sp)
+    public async Task<IActionResult> GetDoctors([FromQuery]  int sp , int? cl = null)
     {
         try
         {

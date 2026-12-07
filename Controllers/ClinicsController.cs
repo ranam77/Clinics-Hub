@@ -122,10 +122,9 @@ namespace BookingApi.Controllers
             }
         }
 
-        [HttpGet("relatedspeciality/{clinicID:int}")]
-        [SwaggerOperation(Summary = "Get Specialities By Clinic  ID")]
-        public async Task<IActionResult> GetSpeciality(int ClinicID)
-        {
+        [HttpGet("relatedspeciality")]
+        public async Task<IActionResult> GetSpeciality([FromQuery] int? ClinicID = null)
+          {
             var Specialities = new List<Speciality>();
             try
             {

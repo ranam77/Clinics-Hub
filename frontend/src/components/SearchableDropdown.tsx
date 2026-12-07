@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { ListingItem } from "../types/ListingItem";
-
+import "../index.css";
 type SearchableDropdownProps = {
   placeholder: string;
   loading: boolean;
@@ -17,8 +17,8 @@ export default function SearchableDropdown({
   onChange,
 }: SearchableDropdownProps) {
   const [open, setOpen] = useState(false);
-const [searchText, setSearchText] = useState<string>("");
-const filteredOptions = options.filter((option) =>
+  const [searchText, setSearchText] = useState<string>("");
+  const filteredOptions = options.filter((option) =>
     (option.name ?? "").toLowerCase().includes(searchText.toLowerCase())
 );
 
@@ -29,51 +29,57 @@ const filteredOptions = options.filter((option) =>
   };
 
   return (
-    <div className=" searchable-field">
-      <div className="dropdown-wrapper">
+   <div className="searchable-field">
+    <div className={`dropdown-wrapper ${open ? "is-open" : ""}`}>
         <input
-          type="text"
-          value={open ? searchText : value?.name ?? ""}
-          disabled={loading}
-          placeholder={loading ? "Loading..." : placeholder}
-          onChange={e => {
-            setSearchText(e.target.value);
-            setOpen(true);
-            if (value) {
-              onChange(null as unknown as ListingItem);
-            }
-          }}
-          onFocus={() => {
-            setSearchText(value?.name ?? "");
-            setOpen(true);
-          }}
-          onBlur={() => {
-            setTimeout(() => setOpen(false), 150);
-          }}
+            type="text"
+            value={open ? searchText : value?.name ?? ""}
+            disabled={loading}
+            placeholder={loading ? "Loading..." : placeholder} 
+            onChange={e => {
+                setSearchText(e.target.value);
+                setOpen(true);
+                if (value) {
+                    onChange(null as unknown as ListingItem);
+                }
+            }}
+            onFocus={() => {
+                setSearchText("");
+                setOpen(true);
+            }}
+            onBlur={() => {
+                setTimeout(() => setOpen(false), 150);
+            }}
         />
 
-        <span className="dropdown-arrow"></span>
+        <span className={`dropdown-arrow ${open ? "rotated" : ""}`} />
 
         {open && !loading && (
-          <ul className="dropdown-options">
-            {filteredOptions.length > 0 ? (
-              filteredOptions.map(option => (
-                <li
-                  key={option.id}
-                  onMouseDown={() => handleSelect(option)}
-                >
-                  {option.name}
-                </li>
-              ))
-            ) : (
-              <li className="no-options">
-                No results found
-              </li>
-            )}
-          </ul>
-        )}
+            <ul className="dropdown-options">
+                {filteredOptions.length > 0 ? (
+                    filteredOptions.map(option => (
+                        <li
+                            key={option.id}
+                            className={value?.id === option.id ? "selected" : ""}
+                            onMouseDown={() => handleSelect(option)}
+                        >
+                            <span className="option-name">
+                                {option.name}
+                            </span>
 
-      </div>
+                            {value?.id === option.id && (
+                                <span className="option-check">✓</span>
+                            )}
+                        </li>
+                    ))
+                ) : (
+                    <li className="no-options">
+                        No results found
+                    </li>
+                )}
+            </ul>
+        )}
     </div>
+</div>
   );
 }

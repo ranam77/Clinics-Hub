@@ -47,10 +47,10 @@ function Header() {
             {t.home}
           </Link>
 
-          <Link to="/" className="nav-link">
+          <Link to="/Projects" className="nav-link">
             {t.clinics}
           </Link>
-          <Link to="/" className="nav-link">
+          <Link to="/Specialty" className="nav-link">
             {t.Specializations}
           </Link>
           {patient && (
